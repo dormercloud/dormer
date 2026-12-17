@@ -9,11 +9,32 @@ fi
 export DISPLAY="${DISPLAY:-:99}"
 export HOME="${HOME:-/home/agent}"
 
-if curl -fsS --max-time 1 http://127.0.0.1:9222/json/version >/dev/null 2>&1; then
+cdp_up() { curl -fsS --max-time 2 http://127.0.0.1:9222/json/version >/dev/null 2>&1; }
+
+if cdp_up; then
   exit 0
 fi
 
+# A Chrome that is still alive (a freshly resumed desktop can be slow to answer) must not get a second copy on the
+# same profile: that shows "Profile error" and "Restore pages?". Wait for it instead, and only replace it if it hangs.
+if pgrep -u "$(id -u)" -f -- "--user-data-dir=$HOME/.config/chromium" >/dev/null 2>&1; then
+  for _ in $(seq 1 75); do
+    if cdp_up; then
+      exit 0
+    fi
+    sleep 0.2
+  done
+  pkill -u "$(id -u)" -f -- "--user-data-dir=$HOME/.config/chromium" || true
+  sleep 1
+fi
+
 mkdir -p "$HOME/.config/chromium"
+# A Chrome that was killed must reopen clean, without the crash bubble.
+for prefs in "$HOME/.config/chromium/Default/Preferences"; do
+  if [ -f "$prefs" ]; then
+    sed -i 's/"exit_type":"[A-Za-z]*"/"exit_type":"Normal"/; s/"exited_cleanly":false/"exited_cleanly":true/' "$prefs" || true
+  fi
+done
 rm -f \
   "$HOME/.config/chromium/SingletonLock" \
   "$HOME/.config/chromium/SingletonCookie" \
@@ -26,6 +47,8 @@ chrome_args=(
   --disable-background-networking
   --disable-sync
   --password-store=basic
+  --hide-crash-restore-bubble
+  --noerrdialogs
   --force-renderer-accessibility
   --remote-debugging-address=127.0.0.1
   --remote-debugging-port=9222
