@@ -274,7 +274,7 @@ body:has(.nh){background:#f2eee6}
 .nh .seg{margin-left:40px}
 .nh .seg a,.nh .ca,.nh .ca b{white-space:nowrap}
 .nh .seg a{padding:7px 12px}
-@media (max-width:1380px){.nh .ca{display:none}}
+@media (max-width:1240px){.nh .ca{display:none}}
 @media (max-width:1240px){.nh .seg a{padding:7px 9px;font-size:13.5px}.nh .seg{margin-left:24px}}
 
 /* the logo image (embossed quatrefoil) */
@@ -287,3 +287,19 @@ body:has(.nh){background:#f2eee6}
 .nh .strip .cd{color:#ffcf7a;font-variant-numeric:tabular-nums}
 .nh .links a.buy{background:#14151c;color:#fff;padding:12px 18px;border:0;font-weight:500}
 .nh .burn a{color:var(--ink)}
+
+/* buyer path: Buy buttons, CA bar */
+.nh .btn.amber{background:#ffcf7a;color:#14110c;border-color:transparent;font-weight:600}
+.nh .btn.amber:hover{background:#ffd98f}
+.nh .cabar{display:inline-flex;align-items:center;gap:12px;margin:0 auto 22px;padding:10px 12px 10px 16px;background:rgba(10,13,26,.6);border:1px solid rgba(255,207,122,.45);color:#fff;font:500 14px var(--mono);cursor:pointer;backdrop-filter:blur(8px);max-width:100%}
+.nh .cabar span{color:#ffcf7a;letter-spacing:.12em}
+.nh .cabar code{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.nh .cabar b{background:#ffcf7a;color:#14110c;padding:6px 10px;font:700 11px var(--mono);letter-spacing:.14em;flex:none}
+.nh .hero-in .cabar{display:inline-flex}
+.nh .tokimg .ov .btn{margin-top:4px}
+@media (max-width:860px){
+  .nh .right .btn.navbuy{display:inline-flex;height:36px;padding:0 14px;font-size:14px}
+  .nh .right .btn.navdesk{display:none}
+  .nh .cabar code{max-width:180px}
+}
+@media (max-width:1680px){.nh .right .navbuy ~ .navdesk{display:none}}

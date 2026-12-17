@@ -82,14 +82,16 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
             <a className="ib" href={xHref} aria-label="X">{Ico.x}</a>
             <a className="ib" href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">{Ico.gh}</a>
             <a className="ib" href={LINKS.docs} aria-label="Docs">{Ico.doc}</a>
-            <a className="btn white" href={LINKS.desktop}>Open your desktop</a>
+            {ca && tok.buy ? <a className="btn amber navbuy" href={tok.buy!} target="_blank" rel="noopener noreferrer">Buy {BRAND.ticker}</a> : null}
+            <a className="btn white navdesk" href={LINKS.desktop}>Open your desktop</a>
           </div>
         </nav>
         <div className="hero-in wrap">
           <span className="kick"><i />Cloud desktop for AI agents · Robinhood Chain</span>
           <h1>You sleep.<br />Your agent keeps working.</h1>
           <p className="nh-lead">Your agent gets its own Linux desktop in the cloud, with a browser, a terminal and a disk, on one MCP address. It stays signed in between runs and keeps its place through every pause. Watch it live, and take over when it calls.</p>
-          <div className="ctas"><a className="btn white" href="#connect">Connect your agent</a><a className="btn glass" href={LINKS.desktop}>Open your desktop</a></div>
+          <div className="ctas">{ca && tok.buy ? <a className="btn amber" href={tok.buy!} target="_blank" rel="noopener noreferrer">Buy {BRAND.ticker} on Pons</a> : null}<a className={"btn " + (ca && tok.buy ? "glass" : "white")} href="#connect">Connect your agent</a>{ca && tok.buy ? null : <a className="btn glass" href={LINKS.desktop}>Open your desktop</a>}</div>
+          {ca ? <button className="cabar" onClick={() => copy(ca, "cab")}><span>CA</span><code>{ca}</code><b>{copied === "cab" ? "COPIED" : "COPY"}</b></button> : null}
           <div className="strip">{cdText ? <><b className="cd">$DORMER launches in {cdText}</b> ·</> : ca && tok.buy ? <><b>$DORMER is live</b> · <a href={tok.buy} target="_blank" rel="noopener noreferrer">buy on Pons</a> ·</> : null}<b>One MCP address</b> {ENGINE.tools} desktop tools · <a href="#spec">pauses after {ENGINE.idleMinutes} min, keeps everything</a> · <a href={LINKS.docs}>setup guides</a> · <a href="#where">what runs where</a></div>
           <div className="diagram" aria-hidden>
             <svg className="wires" viewBox="0 0 680 250" preserveAspectRatio="none">
@@ -270,7 +272,7 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
               {ca ? (<div className="burn"><div className="eyebrow">Burned forever</div><div className="bn">{num(tok.deadBalance)} {BRAND.ticker}</div><p>{burnedPct != null ? `${burnedPct.toFixed(2)}% of the supply sits at the dead address. ` : "Read from the dead address on Robinhood Chain. "}<a href={`${tok.explorer}/token/${ca}`} target="_blank" rel="noopener noreferrer">Check it on the explorer</a></p></div>) : (<div className="burn"><div className="eyebrow">{cdText ? "Launch" : "Supply"}</div><div className="bn">{cdText || `1,000,000,000 ${BRAND.ticker}`}</div><p>{cdText ? "The contract address appears here and in our pinned post at launch, nowhere else." : "Burns are shown here from the dead address once the token is live."}</p></div>)}
               <div className="links">{ca && tok.buy ? <a className="buy" href={tok.buy} target="_blank" rel="noopener noreferrer">Buy {BRAND.ticker} on Pons ↗</a> : null}<a href={ca ? `${tok.explorer}/token/${ca}` : "#token"} target={ca ? "_blank" : undefined} rel="noopener noreferrer">{BRAND.ticker} on the explorer</a><a href={LINKS.docs}>Connect your agent</a><a href={NPM_PACKAGE_URL} target="_blank" rel="noopener noreferrer">dormer-cli on npm</a><a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
             </div>
-            <div className="tokimg"><img src={IMG("token")} alt="" loading="lazy" /><div className="ov"><Mark /><p>The chart link appears here once it is set.</p></div></div>
+            <div className="tokimg"><img src={IMG("token")} alt="" loading="lazy" /><div className="ov"><Mark />{ca && tok.buy ? <a className="btn amber" href={tok.buy!} target="_blank" rel="noopener noreferrer">Open the chart on Pons ↗</a> : <p>The chart link appears here once the token is live.</p>}</div></div>
           </div>
         </section>
       </main>
