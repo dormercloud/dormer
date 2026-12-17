@@ -32,3 +32,4 @@ MCP address: `https://dormer.cloud/mcp`. Set `DORMER_URL` to point at another de
 
 - Site: https://dormer.cloud
 - GitHub: https://github.com/dormercloud/dormer
+- X: https://x.com/dormerxyz

@@ -4,21 +4,31 @@ import { TOKEN_CONTRACT_ADDRESS } from "@/lib/token"
 
 export const dynamic = "force-dynamic"
 
-// The launch panel writes {ca, symbol} to this file over SSH, so the address shows without a redeploy.
+// The Studio (/studio) writes the token facts to this file, so the CA, Buy link, countdown and burns show without a redeploy.
 const TOKEN_FILE = process.env.TOKEN_FILE || "/etc/dormer/token.json"
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/
 
+type TokenFile = { ca?: unknown; launchAt?: unknown; deadBalance?: unknown; supply?: unknown; burns?: { token?: string; tx?: string; amount?: string; t?: string }[] }
+
 export async function GET() {
-  let ca = TOKEN_CONTRACT_ADDRESS
+  let f: TokenFile = {}
   try {
-    const parsed: unknown = JSON.parse(await readFile(TOKEN_FILE, "utf8"))
-    const fromFile = (parsed as { ca?: unknown })?.ca
-    if (typeof fromFile === "string" && ADDRESS.test(fromFile)) ca = fromFile
+    f = JSON.parse(await readFile(TOKEN_FILE, "utf8")) as TokenFile
   } catch {
     // No file yet: fall back to the built-in address (empty before launch).
   }
+  const ca = typeof f.ca === "string" && ADDRESS.test(f.ca) ? f.ca : TOKEN_CONTRACT_ADDRESS || null
+  const burns = ca && Array.isArray(f.burns) ? f.burns.filter((b) => b.token?.toLowerCase() === ca.toLowerCase()).map(({ tx, amount, t }) => ({ tx, amount, t })) : []
   return Response.json(
-    { ca: ca || null },
+    {
+      ca,
+      launchAt: typeof f.launchAt === "number" ? f.launchAt : 0,
+      buy: ca ? `https://ponsfamily.com/launchpad/${ca}` : null,
+      explorer: "https://robinhoodchain.blockscout.com",
+      deadBalance: ca && typeof f.deadBalance === "string" ? f.deadBalance : null,
+      supply: ca && typeof f.supply === "string" ? f.supply : null,
+      burns,
+    },
     { headers: { "cache-control": "no-store" } }
   )
 }

@@ -1,6 +1,6 @@
 /** Official accounts. Leave a value empty and it is not shown anywhere. */
 export const CONTACT_EMAIL: string = ""
-export const X_HANDLE: string = "" // set once the official X account exists
+export const X_HANDLE: string = "dormerxyz"
 export const DEV_X_HANDLE: string = ""
 export const GITHUB_REPO_URL: string = "https://github.com/dormercloud/dormer"
 export const NPM_PACKAGE_URL: string = "https://www.npmjs.com/package/dormer-cli"

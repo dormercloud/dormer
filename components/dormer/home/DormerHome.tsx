@@ -10,6 +10,7 @@ import { ENGINE, LINKS } from "@/components/dormer/cx/content"
 import { BRAND } from "@/lib/brand"
 import { GITHUB_REPO_URL, NPM_PACKAGE_URL, X_HANDLE } from "@/lib/official-links"
 
+type Tok = { launchAt?: number; buy?: string | null; explorer?: string; deadBalance?: string | null; supply?: string | null; burns?: { tx?: string; amount?: string }[] }
 type Client = { id: string; name: string; summary: string; snippets: { filename: string; code: string }[] }
 
 const IMG = (n: string) => `/home/${n}.jpg`
@@ -33,6 +34,8 @@ const WORKS = ["Claude Code", "Codex", "Cursor", "Gemini CLI", "VS Code", "Winds
 
 export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] }) {
   const [ca, setCa] = useState<string | null>(null)
+  const [tok, setTok] = useState<Tok>({})
+  const [now, setNow] = useState(0)
   const [pick, setPick] = useState(clients[0]?.id ?? "")
   const [tab, setTab] = useState(0)
   const [copied, setCopied] = useState("")
@@ -43,9 +46,9 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
   const snip = client?.snippets[Math.min(tab, (client?.snippets.length ?? 1) - 1)]
 
   useEffect(() => {
-    fetch("/token.json", { cache: "no-store" }).then((r) => r.json()).then((j) => setCa(j?.ca || null)).catch(() => {})
+    fetch("/token.json", { cache: "no-store" }).then((r) => r.json()).then((j) => { setCa(j?.ca || null); setTok(j || {}) }).catch(() => {})
     const tick = () => setNy(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))
-    tick(); const t = setInterval(tick, 20_000)
+    tick(); const t = setInterval(() => { tick(); setNow(Date.now()) }, 1000); setNow(Date.now())
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { rootMargin: "0px 0px -8% 0px" })
     root.current?.querySelectorAll(".rv").forEach((el) => io.observe(el))
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") setBig(null) }
@@ -56,6 +59,11 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
   const copy = async (text: string, what: string) => {
     try { await navigator.clipboard.writeText(text); setCopied(what); setTimeout(() => setCopied(""), 1600) } catch { /* the text stays selectable */ }
   }
+  const left = !ca && tok.launchAt && now && tok.launchAt > now ? tok.launchAt - now : 0
+  const cd = left ? [Math.floor(left / 864e5), Math.floor(left / 36e5) % 24, Math.floor(left / 6e4) % 60, Math.floor(left / 1e3) % 60] : null
+  const cdText = cd ? `${cd[0] ? cd[0] + "d " : ""}${String(cd[1]).padStart(2, "0")}:${String(cd[2]).padStart(2, "0")}:${String(cd[3]).padStart(2, "0")}` : ""
+  const num = (v?: string | null) => (v == null ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 }))
+  const burnedPct = tok.deadBalance && tok.supply ? (100 * Number(tok.deadBalance)) / Number(tok.supply) : null
   const short = ca ? `${ca.slice(0, 6)}…${ca.slice(-4)}` : "at launch"
   const xHref = X_HANDLE ? `https://x.com/${X_HANDLE}` : "#"
 
@@ -82,7 +90,7 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
           <h1>You sleep.<br />Your agent keeps working.</h1>
           <p className="nh-lead">Your agent gets its own Linux desktop in the cloud, with a browser, a terminal and a disk, on one MCP address. It stays signed in between runs and keeps its place through every pause. Watch it live, and take over when it calls.</p>
           <div className="ctas"><a className="btn white" href="#connect">Connect your agent</a><a className="btn glass" href={LINKS.desktop}>Open your desktop</a></div>
-          <div className="strip"><b>One MCP address</b> {ENGINE.tools} desktop tools · <a href="#spec">pauses after {ENGINE.idleMinutes} min, keeps everything</a> · <a href={LINKS.docs}>setup guides</a> · <a href="#where">what runs where</a></div>
+          <div className="strip">{cdText ? <><b className="cd">$DORMER launches in {cdText}</b> ·</> : ca && tok.buy ? <><b>$DORMER is live</b> · <a href={tok.buy} target="_blank" rel="noopener noreferrer">buy on Pons</a> ·</> : null}<b>One MCP address</b> {ENGINE.tools} desktop tools · <a href="#spec">pauses after {ENGINE.idleMinutes} min, keeps everything</a> · <a href={LINKS.docs}>setup guides</a> · <a href="#where">what runs where</a></div>
           <div className="diagram" aria-hidden>
             <svg className="wires" viewBox="0 0 680 250" preserveAspectRatio="none">
               <path d="M136 30 H200 V95 H262" /><path d="M136 125 H262" /><path d="M136 220 H200 V155 H262" />
@@ -259,8 +267,8 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
               <h2>Contract address<br />and chart</h2>
               <p className="muted">The token lives on Robinhood Chain (chain id 4663). Check the address below against the explorer before you interact with any contract that claims to be ours.</p>
               <div className="cabox ticks"><div className="eyebrow">{BRAND.ticker} contract · Robinhood Chain</div><div className="r"><code>{ca ?? "Posted here at launch"}</code><button className="copy" onClick={() => ca && copy(ca, "ca2")}>{copied === "ca2" ? "COPIED" : ca ? "COPY" : "SOON"}</button></div><Ticks /></div>
-              <div className="burn"><div className="eyebrow">Supply</div><div className="bn">1,000,000,000 {BRAND.ticker}</div><p>Burns are shown here from the dead address once the token is live.</p></div>
-              <div className="links"><a href="#token">{BRAND.ticker} on the explorer</a><a href={LINKS.docs}>Connect your agent</a><a href={NPM_PACKAGE_URL} target="_blank" rel="noopener noreferrer">dormer-cli on npm</a><a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
+              {ca ? (<div className="burn"><div className="eyebrow">Burned forever</div><div className="bn">{num(tok.deadBalance)} {BRAND.ticker}</div><p>{burnedPct != null ? `${burnedPct.toFixed(2)}% of the supply sits at the dead address. ` : "Read from the dead address on Robinhood Chain. "}<a href={`${tok.explorer}/token/${ca}`} target="_blank" rel="noopener noreferrer">Check it on the explorer</a></p></div>) : (<div className="burn"><div className="eyebrow">{cdText ? "Launch" : "Supply"}</div><div className="bn">{cdText || `1,000,000,000 ${BRAND.ticker}`}</div><p>{cdText ? "The contract address appears here and in our pinned post at launch, nowhere else." : "Burns are shown here from the dead address once the token is live."}</p></div>)}
+              <div className="links">{ca && tok.buy ? <a className="buy" href={tok.buy} target="_blank" rel="noopener noreferrer">Buy {BRAND.ticker} on Pons ↗</a> : null}<a href={ca ? `${tok.explorer}/token/${ca}` : "#token"} target={ca ? "_blank" : undefined} rel="noopener noreferrer">{BRAND.ticker} on the explorer</a><a href={LINKS.docs}>Connect your agent</a><a href={NPM_PACKAGE_URL} target="_blank" rel="noopener noreferrer">dormer-cli on npm</a><a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
             </div>
             <div className="tokimg"><img src={IMG("token")} alt="" loading="lazy" /><div className="ov"><Mark /><p>The chart link appears here once it is set.</p></div></div>
           </div>
