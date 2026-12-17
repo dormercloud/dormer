@@ -1,0 +1,7 @@
+
+NOTICE
+
+Dormer is built on Fenestra (https://github.com/fenestramcp/fenestra),
+Copyright (c) 2026 Kompyutah, Copyright (c) 2026 Fenestra,
+used under the MIT License or the Apache License 2.0 (see LICENSE-MIT and LICENSE-APACHE).
+Changes: renamed and restyled as Dormer, new landing page.

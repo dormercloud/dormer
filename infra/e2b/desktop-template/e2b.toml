@@ -1,0 +1,6 @@
+# E2B template configuration for Dormer persistent cloud desktop
+template_name = "dormer-desktop"
+dockerfile = "e2b.Dockerfile"
+start_cmd = "/usr/local/bin/start-desktop.sh"
+cpu_count = 2
+memory_mb = 2048
