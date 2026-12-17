@@ -111,7 +111,7 @@ export function DormerHome({ mcp, clients }: { mcp: string; clients: Client[] })
         {/* 02 · intro: large photo + three cards */}
         <section className="sec" id="intro">
           <div className="wrap">
-            <div className="head rv"><div><div className="label"><i />v1 · live engine</div><h2>One desktop.<br />One address.</h2></div><p>Every agent gets a desktop of its own, never your laptop. Paste one address into your MCP client, sign in once, and it has a browser, a terminal and a disk that stay where it left them.</p></div>
+            <div className="head rv"><div><div className="label"><i />v1 · the engine</div><h2>One desktop.<br />One address.</h2></div><p>Every agent gets a desktop of its own, never your laptop. Paste one address into your MCP client, sign in once, and it has a browser, a terminal and a disk that stay where it left them.</p></div>
             <div className="photo-xl rv"><img src={IMG("desk")} alt="" loading="lazy" /><div className="clock-ov"><div><span>YOUR TIME</span><b>{ny}</b></div><div><span>YOUR AGENT&apos;S DESKTOP</span><b>AWAKE · 24/7</b></div></div></div>
             <div className="grid g3 ticks rv">
               <div className="cell"><div className="eyebrow">Its own machine · microVM</div><h3>A Linux desktop of its own</h3><p>X11, a real Chromium, a terminal and a persistent /home, in a hardware-isolated sandbox. Your keys, files and sessions stay on your machine.</p></div>

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site"
 export const metadata = pageMetadata({
   title: "terms",
   description:
-    "Terms governing access to Dormer persistent cloud desktops, MCP endpoints, acceptable use, and billing.",
+    "Terms governing access to Dormer persistent cloud desktops, MCP endpoints, acceptable use, and plans.",
   path: "/legal/terms",
 })
 
@@ -14,8 +14,8 @@ export default function TermsPage() {
       activeTab="terms"
       filename="terms.md"
       title="Terms of service"
-      subtitle="Rules for using Dormer desktops, MCP endpoints and paid plans."
-      lastUpdated="Dec 1, 2026"
+      subtitle="Rules for using Dormer desktops, MCP endpoints and plans."
+      lastUpdated="Dec 17, 2026"
     >
       <section>
         <h2>1. The service</h2>
@@ -33,9 +33,9 @@ export default function TermsPage() {
           You are responsible for safeguarding your account credentials, OAuth
           tokens, and personal MCP endpoint URLs. Anyone holding your active MCP
           token or session can drive your cloud desktop and access websites
-          signed in inside that desktop. Notify us immediately at{" "}
-          <a href="/links">the contact on our official links page</a> if you
-          suspect unauthorized access.
+          signed in inside that desktop. Message{" "}
+          <a href="https://x.com/dormerxyz">@dormerxyz on X</a> right away if
+          you suspect unauthorized access.
         </p>
       </section>
 
@@ -62,14 +62,14 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>4. Plans, trials &amp; billing</h2>
+        <h2>4. Plans</h2>
         <p>
           Dormer offers a Free tier (subject to daily MCP call and idle timeout
-          limits). Personal and Team plans are coming soon; their prices and
-          terms will be published here before they open. Paid subscriptions will
-          renew monthly until canceled, and you will be able to cancel anytime
-          in your billing settings, with access through the end of the current
-          billing period.
+          limits). Personal and Team plans are proposed for $DORMER holders
+          (holding the amount in your own wallet, no payment, no staking, no
+          lock); their terms will be published here before they open. Holding
+          $DORMER gives access to software features only. It is not an
+          investment and carries no claim on Dormer or anything else.
         </p>
       </section>
 

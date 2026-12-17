@@ -25,6 +25,8 @@ export const env = cleanEnv(process.env, {
   DESKTOP_RECONCILE_MS: num({ default: 60_000 }),
   DESKTOP_IDLE_MS: num({ default: DESKTOP_IDLE_MS_DEFAULT }),
   DESKTOP_MAX_RUNNING: num({ default: 7 }),
+  // false while no desktop runtime is connected: start and the public demo answer with DESKTOPS_SOON
+  DESKTOPS_OPEN: str({ choices: ["true", "false"], default: "true" }),
   DESKTOP_MEMORY_HEADROOM_MIB: num({ default: 2048 }),
   E2B_API_URL: str({ default: "" }),
   E2B_API_KEY: str({ default: "" }),

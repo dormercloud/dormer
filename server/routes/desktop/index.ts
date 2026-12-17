@@ -5,6 +5,7 @@ import { proxyVncAsset } from "@/server/lib/desktop-vnc/http"
 import { parseVncHttpPath } from "@/server/lib/desktop-vnc/url"
 import { subscribeDesktopEvents } from "@/server/lib/desktop-events"
 import { requireAuth } from "@/server/lib/require-auth"
+import { DESKTOPS_SOON, desktopsOpen } from "@/server/lib/desktops-open"
 
 import { DesktopModels, DesktopResponseSchema, SettleHelpBody } from "./model"
 import {
@@ -59,6 +60,7 @@ export const desktopRoutes = new Elysia({ prefix: "/desktop" })
       },
     },
     async ({ user, session, status }) => {
+      if (!desktopsOpen()) return status(503, { ...DESKTOPS_SOON })
       const result = await startOrResumeDesktop(
         user.id,
         session.activeOrganizationId

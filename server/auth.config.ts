@@ -52,6 +52,20 @@ export function createAuth(
   return betterAuth({
     basePath: authBasePath,
     trustedOrigins,
+    // Email sign-up is open without verification until a mailer is set, so keep bots out with tight per-IP limits.
+    // nginx passes the real visitor IP in X-Forwarded-For (PROXY protocol address).
+    rateLimit: {
+      enabled: true,
+      storage: "memory",
+      window: 60,
+      max: 100,
+      customRules: {
+        "/sign-up/email": { window: 3600, max: 3 },
+        "/sign-in/email": { window: 600, max: 10 },
+        "/request-password-reset": { window: 3600, max: 3 },
+      },
+    },
+    advanced: { ipAddress: { ipAddressHeaders: ["x-forwarded-for", "x-real-ip"] } },
     emailAndPassword: {
       enabled: true,
       // Open email sign-up so people can join before X keys exist.

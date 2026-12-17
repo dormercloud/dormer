@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       filename="privacy.md"
       title="Privacy policy"
       subtitle="How Dormer handles your account details, isolated desktop state and session audit logs."
-      lastUpdated="Dec 1, 2026"
+      lastUpdated="Dec 17, 2026"
     >
       <section>
         <h2>1. Information we collect</h2>
@@ -26,14 +26,15 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Account &amp; authentication data:</strong> the display
-            name, email, and identifiers on the X profile you use to sign in,
-            stored by Better Auth. Email and password sign-up is not offered.
+            name and email you sign up with (and the X profile identifiers if
+            you sign in with X), stored by Better Auth. Passwords are stored
+            only as salted hashes.
           </li>
           <li>
-            <strong>Billing metadata:</strong> subscription status, plan tier,
-            seat count, and Stripe customer/subscription IDs. Full payment card
-            numbers are handled directly by Stripe and are never stored on
-            Dormer servers.
+            <strong>No payment data:</strong> Dormer does not take payments and
+            stores no card or bank details. Planned holder plans read a
+            public wallet balance only; they never ask for a seed phrase or a
+            signature.
           </li>
           <li>
             <strong>Workspace &amp; operational telemetry:</strong> desktop
@@ -68,7 +69,7 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>
-            <strong>Free:</strong> 7-day session audit trail retention.
+            <strong>Free:</strong> 30-day session audit trail retention.
           </li>
           <li>
             <strong>Personal:</strong> 30-day session audit trail retention.
@@ -83,8 +84,8 @@ export default function PrivacyPage() {
         <h2>4. Third-party subprocessors</h2>
         <p>
           We rely on vetted infrastructure and service providers strictly to
-          deliver the product, including Stripe for billing,
-          cloud/virtualization infrastructure for hosting isolated desktops, and
+          deliver the product, including
+          cloud/virtualization infrastructure for hosting isolated desktops and
           any OAuth provider you explicitly authorize (such as X / Twitter).
         </p>
       </section>
@@ -94,8 +95,10 @@ export default function PrivacyPage() {
         <p>
           You can pause or delete desktop snapshots and clear workspace state
           from your account controls. To request full account deletion or a copy
-          of your personal data, email{" "}
-          <a href="/links">the contact on our official links page</a>.
+          of your personal data, message{" "}
+          <a href="https://x.com/dormerxyz">@dormerxyz on X</a> from the X
+          account or email you signed up with. We will never ask for a seed
+          phrase, a signature or a password.
         </p>
       </section>
     </LegalDoc>

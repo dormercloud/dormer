@@ -1,6 +1,7 @@
 import { Elysia } from "elysia"
 
 import { getDemo, lastDemo, startDemo } from "@/server/lib/demo"
+import { DESKTOPS_SOON, desktopsOpen } from "@/server/lib/desktops-open"
 
 const clientIp = (request: Request) =>
   request.headers.get("x-real-ip") ||
@@ -10,6 +11,7 @@ const clientIp = (request: Request) =>
 // Public, no account: the fixed live demo on /demo.
 export const demoRoutes = new Elysia({ prefix: "/demo" })
   .post("/run", ({ request, status }) => {
+    if (!desktopsOpen()) return status(429, { ok: false, ...DESKTOPS_SOON, last: lastDemo() })
     const result = startDemo(clientIp(request))
     if (!result.ok) return status(429, result)
     return result
