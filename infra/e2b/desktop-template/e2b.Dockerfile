@@ -39,6 +39,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-jetbrains-mono \
     fonts-liberation \
     fonts-noto-color-emoji \
+    fonts-noto-core \
+    fonts-noto-cjk \
     git \
     gsettings-desktop-schemas \
     imagemagick \
