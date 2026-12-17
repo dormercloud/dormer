@@ -130,6 +130,9 @@ export async function createSandbox(options: {
       templateID: options.templateId,
       timeout: options.timeoutSeconds ?? 3600,
       autoPause: true,
+      // E2B now locks sandbox ports behind a traffic token by default; the live view is an iframe that cannot send
+      // that header, so open the ports. The address still carries the random sandbox id, given only to the owner.
+      network: { allowPublicTraffic: true },
       metadata: {
         userId: options.userId,
         product: "dormer",
