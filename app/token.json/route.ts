@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 const TOKEN_FILE = process.env.TOKEN_FILE || "/etc/dormer/token.json"
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/
 
-type TokenFile = { ca?: unknown; retired?: unknown; launchAt?: unknown; deadBalance?: unknown; supply?: unknown; burns?: { token?: string; tx?: string; amount?: string; t?: string }[] }
+type TokenFile = { ca?: unknown; buy?: unknown; retired?: unknown; launchAt?: unknown; deadBalance?: unknown; supply?: unknown; burns?: { token?: string; tx?: string; amount?: string; t?: string }[] }
 
 export async function GET() {
   let f: TokenFile = {}
@@ -23,7 +23,8 @@ export async function GET() {
     {
       ca,
       launchAt: typeof f.launchAt === "number" ? f.launchAt : 0,
-      buy: ca ? `https://ponsfamily.com/launchpad/${ca}` : null,
+      // The launchpad page set in Studio; Pons when none is set.
+      buy: ca ? (typeof f.buy === "string" && /^https:\/\/[^\s"<>]+$/.test(f.buy) ? f.buy : `https://ponsfamily.com/launchpad/${ca}`) : null,
       explorer: "https://robinhoodchain.blockscout.com",
       deadBalance: ca && typeof f.deadBalance === "string" ? f.deadBalance : null,
       supply: ca && typeof f.supply === "string" ? f.supply : null,
