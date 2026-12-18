@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 const TOKEN_FILE = process.env.TOKEN_FILE || "/etc/dormer/token.json"
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/
 
-type TokenFile = { ca?: unknown; launchAt?: unknown; deadBalance?: unknown; supply?: unknown; burns?: { token?: string; tx?: string; amount?: string; t?: string }[] }
+type TokenFile = { ca?: unknown; retired?: unknown; launchAt?: unknown; deadBalance?: unknown; supply?: unknown; burns?: { token?: string; tx?: string; amount?: string; t?: string }[] }
 
 export async function GET() {
   let f: TokenFile = {}
@@ -28,6 +28,8 @@ export async function GET() {
       deadBalance: ca && typeof f.deadBalance === "string" ? f.deadBalance : null,
       supply: ca && typeof f.supply === "string" ? f.supply : null,
       burns,
+      // Contracts from earlier launches that are not $DORMER any more: the page warns people off them.
+      retired: Array.isArray(f.retired) ? f.retired.filter((a): a is string => typeof a === "string" && ADDRESS.test(a) && a.toLowerCase() !== ca?.toLowerCase()) : [],
     },
     { headers: { "cache-control": "no-store" } }
   )
